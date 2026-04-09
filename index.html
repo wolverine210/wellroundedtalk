@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Well Rounded LLC | Counseling | Albuquerque, NM</title>
+  <meta name="description" content="Well Rounded LLC offers professional clinical counseling in Albuquerque, NM. Specializing in anxiety, OCD, grief, loss, and life transitions. Call Sean Cleary at 505-373-8596." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sage:       #7a9e7e;
+      --sage-lt:    #a8c5ab;
+      --sage-pale:  #e8f2e9;
+      --sky:        #7aafc5;
+      --sky-lt:     #a8cfe0;
+      --sky-pale:   #e6f3f8;
+      --cream:      #fdfaf5;
+      --white:      #ffffff;
+      --text:       #2d3a30;
+      --muted:      #6b7c6e;
+      --border:     #ddeade;
+      --navy:       #2c4a3e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      font-size: 16px;
+      color: var(--text);
+      background: var(--cream);
+      line-height: 1.75;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(253,250,245,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 66px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 400;
+      color: var(--navy); text-decoration: none;
+    }
+    .nav-logo span { color: var(--sage); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: 0.875rem; font-weight: 400;
+      color: var(--muted); transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--sage); }
+    .nav-btn {
+      background: var(--sage); color: var(--white);
+      border: none; border-radius: 30px; padding: 0.55rem 1.4rem;
+      font-family: 'Nunito', sans-serif; font-size: 0.875rem; font-weight: 500;
+      cursor: pointer; text-decoration: none; transition: background 0.2s;
+      display: inline-block;
+    }
+    .nav-btn:hover { background: var(--navy); }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #e8f5e9 0%, #e6f3f8 55%, #fdf0eb 100%);
+      padding: 7rem 2rem 6rem;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: -60px; right: -60px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(168,197,171,0.3) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: ''; position: absolute; bottom: -40px; left: -40px;
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, rgba(122,175,197,0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner { max-width: 720px; margin: 0 auto; position: relative; z-index: 1; }
+    .hero-eyebrow {
+      display: inline-block; font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--sage); background: var(--sage-pale);
+      padding: 0.3rem 1rem; border-radius: 20px; margin-bottom: 1.8rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 400; line-height: 1.2; color: var(--navy); margin-bottom: 1.4rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--sage); }
+    .hero-sub {
+      font-size: 1.05rem; font-weight: 300; color: var(--muted);
+      max-width: 540px; margin: 0 auto 0.9rem; line-height: 1.8;
+    }
+    .hero-verse {
+      font-size: 0.85rem; font-style: italic; color: var(--sky);
+      margin: 0 auto 2.5rem; max-width: 480px;
+    }
+    .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--sage); color: var(--white);
+      border: none; border-radius: 30px; padding: 0.85rem 2.2rem;
+      font-family: 'Nunito', sans-serif; font-size: 0.95rem; font-weight: 500;
+      cursor: pointer; text-decoration: none; display: inline-block;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--navy); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent; color: var(--navy);
+      border: 1.5px solid var(--sage-lt); border-radius: 30px; padding: 0.85rem 2.2rem;
+      font-family: 'Nunito', sans-serif; font-size: 0.95rem; font-weight: 400;
+      cursor: pointer; text-decoration: none; display: inline-block;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--sage); color: var(--sage); }
+
+    /* SECTIONS */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1060px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--sage); margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 400; line-height: 1.25;
+      color: var(--navy); margin-bottom: 0.8rem;
+    }
+    .section-title em { font-style: italic; color: var(--sage); }
+    .section-intro {
+      font-size: 1rem; font-weight: 300; line-height: 1.85;
+      color: var(--muted); max-width: 600px; margin-bottom: 3rem;
+    }
+
+    /* APPROACH */
+    .approach { background: var(--white); }
+    .approach-grid {
+      display: grid; grid-template-columns: 1.1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    .approach-text p {
+      font-size: 0.97rem; font-weight: 300; line-height: 1.9;
+      color: #4a5a4d; margin-bottom: 1.1rem;
+    }
+    .approach-text p strong { font-weight: 600; color: var(--navy); }
+    .approach-cards { display: flex; flex-direction: column; gap: 1rem; }
+    .approach-card {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1.2rem 1.4rem; background: var(--cream);
+      border-radius: 12px; border: 1px solid var(--border);
+      transition: box-shadow 0.2s;
+    }
+    .approach-card:hover { box-shadow: 0 4px 16px rgba(122,158,126,0.12); }
+    .approach-card-icon {
+      font-size: 1.2rem; flex-shrink: 0;
+      width: 40px; height: 40px; background: var(--sage-pale);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    }
+    .approach-card-title { font-weight: 600; font-size: 0.93rem; color: var(--navy); margin-bottom: 0.2rem; }
+    .approach-card-desc { font-size: 0.845rem; font-weight: 300; color: var(--muted); line-height: 1.6; }
+
+    /* SPECIALTIES */
+    .specialties { background: var(--sage-pale); }
+    .spec-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.4rem;
+    }
+    .spec-card {
+      background: var(--white); border: 1px solid #d4e8d6;
+      border-radius: 14px; padding: 2rem 1.8rem;
+      transition: box-shadow 0.2s, transform 0.2s;
+      display: flex; flex-direction: column;
+    }
+    .spec-card:hover { box-shadow: 0 6px 28px rgba(122,158,126,0.14); transform: translateY(-3px); }
+    .spec-card.featured { border-top: 3px solid var(--sage); }
+    .spec-tag {
+      display: inline-block; font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      background: var(--sage-pale); color: var(--sage);
+      padding: 0.2rem 0.7rem; border-radius: 20px;
+      margin-bottom: 1rem; width: fit-content;
+    }
+    .spec-icon { font-size: 1.6rem; margin-bottom: 0.75rem; }
+    .spec-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; font-weight: 400; color: var(--navy); margin-bottom: 0.6rem;
+    }
+    .spec-desc { font-size: 0.875rem; font-weight: 300; line-height: 1.78; color: var(--muted); flex: 1; }
+
+    /* ABOUT */
+    .about { background: var(--white); }
+    .about-inner { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: start; }
+    .about-card {
+      background: linear-gradient(145deg, var(--sage-pale), var(--sky-pale));
+      border-radius: 16px; padding: 2rem 1.8rem; text-align: center;
+      border: 1px solid var(--border);
+    }
+    .about-avatar {
+      width: 86px; height: 86px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--sage), var(--sky));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-size: 1.7rem;
+      color: var(--white); margin: 0 auto 1rem;
+    }
+    .about-name { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--navy); margin-bottom: 0.25rem; }
+    .about-role { font-size: 0.82rem; color: var(--sage); font-weight: 500; margin-bottom: 1.2rem; }
+    .about-contact-item {
+      display: flex; align-items: center; justify-content: center;
+      gap: 0.5rem; font-size: 0.855rem; color: var(--muted); margin-bottom: 0.5rem;
+    }
+    .about-contact-item a { color: var(--sky); text-decoration: none; }
+    .about-contact-item a:hover { text-decoration: underline; }
+    .about-agency { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.78rem; color: var(--muted); }
+    .about-body p { font-size: 0.97rem; font-weight: 300; line-height: 1.9; color: #4a5a4d; margin-bottom: 1.1rem; }
+    .about-body p strong { font-weight: 600; color: var(--navy); }
+
+    /* CONTACT */
+    .contact { background: var(--sky-pale); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 4rem; align-items: start; }
+    .contact-info h3 { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 400; color: var(--navy); margin-bottom: 1.6rem; }
+    .contact-detail { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.4rem; }
+    .contact-detail-icon {
+      width: 40px; height: 40px; background: var(--white);
+      border: 1px solid var(--border); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .contact-detail-label { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sage); margin-bottom: 0.2rem; }
+    .contact-detail-value { font-size: 0.92rem; color: var(--text); }
+    .contact-detail-value a { color: var(--sky); text-decoration: none; }
+    .contact-detail-value a:hover { text-decoration: underline; }
+    .crisis-note { margin-top: 2rem; padding: 1.2rem 1.4rem; background: var(--white); border-radius: 10px; border: 1px solid var(--border); }
+    .crisis-note-label { font-size: 0.73rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+    .crisis-note p { font-size: 0.85rem; font-weight: 300; line-height: 1.7; color: var(--muted); }
+
+    /* FORM */
+    .form-card {
+      background: var(--white); border: 1px solid #c8e0e8;
+      border-radius: 16px; padding: 2.5rem;
+      box-shadow: 0 4px 24px rgba(122,175,197,0.1);
+    }
+    .form-card h3 { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 400; color: var(--navy); margin-bottom: 0.35rem; }
+    .form-subtitle { font-size: 0.875rem; color: var(--muted); font-weight: 300; margin-bottom: 1.8rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--navy); margin-bottom: 0.4rem; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; border: 1.5px solid #d4e8d6; border-radius: 8px;
+      padding: 0.68rem 0.95rem; font-family: 'Nunito', sans-serif;
+      font-size: 0.9rem; font-weight: 300; color: var(--text);
+      background: var(--cream); transition: border-color 0.2s, background 0.2s; outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--sage); background: var(--white);
+    }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-privacy { font-size: 0.78rem; color: var(--muted); font-weight: 300; margin-bottom: 1.2rem; line-height: 1.5; }
+    .form-submit {
+      width: 100%; background: var(--sage); color: var(--white);
+      border: none; border-radius: 30px; padding: 0.9rem;
+      font-family: 'Nunito', sans-serif; font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; transition: background 0.2s, transform 0.15s;
+    }
+    .form-submit:hover { background: var(--navy); transform: translateY(-1px); }
+    .form-success { display: none; text-align: center; padding: 2.5rem 1rem; }
+    .form-success .check { font-size: 2.8rem; margin-bottom: 1rem; }
+    .form-success h4 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--navy); margin-bottom: 0.6rem; }
+    .form-success p { font-size: 0.9rem; color: var(--muted); font-weight: 300; line-height: 1.7; }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy); color: rgba(255,255,255,0.5);
+      padding: 3.5rem 2rem; text-align: center;
+    }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--white); margin-bottom: 0.4rem; }
+    .footer-logo span { color: var(--sage-lt); }
+    .footer-verse { font-size: 0.82rem; font-style: italic; color: rgba(255,255,255,0.35); margin-bottom: 1.8rem; max-width: 460px; margin-left: auto; margin-right: auto; }
+    .footer-links { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; list-style: none; margin-bottom: 1.8rem; }
+    .footer-links a { font-size: 0.82rem; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--sage-lt); }
+    .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.28); }
+
+    /* ANIMATION */
+    .fade-up { opacity: 0; transform: translateY(22px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 0 1.2rem; }
+      .nav-links { display: none; }
+      section { padding: 3.5rem 1.2rem; }
+      .approach-grid, .about-inner, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero { padding: 5rem 1.2rem 4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Well Rounded <span>LLC</span></a>
+    <ul class="nav-links">
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#specialties">Specialties</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-btn">Get in Touch</a>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Clinical Counseling &mdash; Albuquerque, NM</div>
+      <h1>Real Help.<br><em>Real Hope.</em><br>For Whatever You're Facing.</h1>
+      <p class="hero-sub">Well Rounded LLC offers professional clinical counseling for individuals navigating anxiety, loss, difficult relationships, and life transitions — in an environment where your whole self is welcome.</p>
+      <p class="hero-verse">"We know that in all things God works for the good of those who love him." &mdash; Romans 8:28</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Schedule a Consultation</a>
+        <a href="#specialties" class="btn-outline">Our Specialties</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- APPROACH -->
+  <section class="approach" id="approach">
+    <div class="container">
+      <div class="section-label">Our Approach</div>
+      <h2 class="section-title">Grounded Care for the <em>Whole Person</em></h2>
+      <div class="approach-grid fade-up">
+        <div class="approach-text">
+          <p>At Well Rounded LLC, we believe that lasting change requires attending to the full picture of who you are — your thoughts, your emotions, your relationships, and your values.</p>
+          <p>Our work is <strong>clinically rigorous and professionally delivered</strong>. Depending on what you're facing, we draw from a range of evidence-based methods — including Cognitive Behavioral Therapy (CBT), Exposure and Response Prevention (ERP), Acceptance and Commitment Therapy (ACT), Behavioral Activation, and psychodynamic approaches. No single method fits every person; treatment is shaped around you.</p>
+          <p>We welcome clients of faith and work comfortably within a Christian worldview when that reflects who you are. Our goal is simply to help you move forward — with clarity, steadiness, and a renewed sense of purpose.</p>
+        </div>
+        <div class="approach-cards">
+          <div class="approach-card">
+            <div class="approach-card-icon">🧠</div>
+            <div>
+              <div class="approach-card-title">Evidence-Based Methods</div>
+              <div class="approach-card-desc">CBT, ERP, ACT, Behavioral Activation, and psychodynamic approaches — selected and tailored to your situation.</div>
+            </div>
+          </div>
+          <div class="approach-card">
+            <div class="approach-card-icon">🌱</div>
+            <div>
+              <div class="approach-card-title">Whole-Person Focus</div>
+              <div class="approach-card-desc">We address emotional, relational, and personal dimensions — not just symptoms.</div>
+            </div>
+          </div>
+          <div class="approach-card">
+            <div class="approach-card-icon">🤝</div>
+            <div>
+              <div class="approach-card-title">Faith-Friendly Environment</div>
+              <div class="approach-card-desc">Your beliefs and values are welcomed here, not set aside. We work within the context that matters to you.</div>
+            </div>
+          </div>
+          <div class="approach-card">
+            <div class="approach-card-icon">🔒</div>
+            <div>
+              <div class="approach-card-title">Safe &amp; Confidential</div>
+              <div class="approach-card-desc">A professional space where you can be honest about what you're really going through.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIALTIES -->
+  <section class="specialties" id="specialties">
+    <div class="container">
+      <div class="section-label">Areas of Focus</div>
+      <h2 class="section-title">What We Work With</h2>
+      <p class="section-intro">Every person who walks through the door brings a unique story. Below are the areas where we have particular depth and experience.</p>
+      <div class="spec-grid fade-up">
+
+        <div class="spec-card featured">
+          <div class="spec-tag">Specialty</div>
+          <div class="spec-icon">🌊</div>
+          <div class="spec-name">Anxiety Disorders</div>
+          <p class="spec-desc">Persistent anxiety — whether generalized, social, or related to specific triggers — can quietly take over your life. We work primarily with Acceptance and Commitment Therapy (ACT) and Exposure and Response Prevention (ERP) to help you build a different relationship with anxious thoughts and reduce the hold they have on your daily life.</p>
+        </div>
+
+        <div class="spec-card featured">
+          <div class="spec-tag">Specialty</div>
+          <div class="spec-icon">🔁</div>
+          <div class="spec-name">OCD</div>
+          <p class="spec-desc">OCD is widely misunderstood and often undertreated. Exposure and Response Prevention (ERP) is the gold-standard clinical approach — we offer it in a steady, compassionate setting that respects your pace and your dignity.</p>
+        </div>
+
+        <div class="spec-card">
+          <div class="spec-icon">🌧️</div>
+          <div class="spec-name">Depression</div>
+          <p class="spec-desc">Depression can make even small tasks feel unreachable. Using Behavioral Activation alongside Cognitive Behavioral Therapy (CBT), we work to gently rebuild momentum — helping you reconnect with the activities and relationships that restore a sense of meaning and energy.</p>
+        </div>
+
+        <div class="spec-card">
+          <div class="spec-icon">💔</div>
+          <div class="spec-name">Grief &amp; Loss</div>
+          <p class="spec-desc">Loss does not arrive on a schedule, and healing rarely moves in a straight line. Working within the framework of the five stages of grief, we walk alongside you at your own pace — without rushing you or minimizing what you've experienced.</p>
+        </div>
+
+        <div class="spec-card">
+          <div class="spec-icon">💬</div>
+          <div class="spec-name">Getting Your Needs Met</div>
+          <p class="spec-desc">Feeling chronically unseen or emotionally depleted often comes down to unmet needs — and sometimes the path forward is less about changing who you are and more about finding better strategies. We work together to brainstorm real-world approaches to getting your emotional needs met, both through relationships and through meaningful accomplishment.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="section-label">About</div>
+      <h2 class="section-title">Meet Your Counselor</h2>
+      <div class="about-inner fade-up">
+        <div class="about-card">
+          <div class="about-avatar">SC</div>
+          <div class="about-name">Sean Cleary</div>
+          <div class="about-role">Clinical Counselor</div>
+          <div class="about-contact-item">📍 Albuquerque, NM</div>
+          <div class="about-contact-item">📞 <a href="tel:5053738596">505-373-8596</a></div>
+          <div class="about-contact-item">✉️ <a href="mailto:wellroundedtalk@gmail.com">wellroundedtalk@gmail.com</a></div>
+          <div class="about-agency">Well Rounded LLC</div>
+        </div>
+        <div class="about-body">
+          <p>Sean Cleary is a clinical counselor based in Albuquerque, New Mexico. He brings professional training and genuine personal investment to each client he works with — combining clinical skill with a warm, person-centered presence built on unconditional positive regard.</p>
+          <p>Sean has particular expertise in <strong>anxiety disorders and OCD</strong>, working primarily with Acceptance and Commitment Therapy (ACT) and Exposure and Response Prevention (ERP). For depression, he draws on Behavioral Activation alongside Cognitive Behavioral Therapy (CBT). For grief, he works within the framework of the five stages — meeting clients where they are in that process without rushing or minimizing it.</p>
+          <p>Sean also brings a <strong>psychodynamic perspective</strong> to his work with clients of faith — one grounded in the conviction that we are made in the image of a God who is love, and that learning to forgive, to love well, and to serve others with healthy boundaries is not only spiritually sound but genuinely therapeutic. This framework informs his relational work without imposing itself on those who don't share it.</p>
+          <p>He believes that people are more capable of growth than they often realize — and that good counseling creates the conditions for that growth to happen.</p>
+          <a href="#contact" class="btn-primary" style="margin-top:0.5rem; display:inline-block;">Schedule a Consultation</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">Let's Talk</h2>
+      <p class="section-intro">Taking the first step is often the hardest part. Reach out below and Sean will get back to you within one business day.</p>
+      <div class="contact-grid fade-up">
+        <div class="contact-info">
+          <h3>Reach Out Directly</h3>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📞</div>
+            <div>
+              <div class="contact-detail-label">Phone</div>
+              <div class="contact-detail-value"><a href="tel:5053738596">505-373-8596</a></div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">✉️</div>
+            <div>
+              <div class="contact-detail-label">Email</div>
+              <div class="contact-detail-value"><a href="mailto:wellroundedtalk@gmail.com">wellroundedtalk@gmail.com</a></div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📍</div>
+            <div>
+              <div class="contact-detail-label">Location</div>
+              <div class="contact-detail-value">Albuquerque, NM</div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">🕐</div>
+            <div>
+              <div class="contact-detail-label">Response Time</div>
+              <div class="contact-detail-value">Within 1 business day</div>
+            </div>
+          </div>
+          <div class="crisis-note">
+            <div class="crisis-note-label">If You're in Crisis</div>
+            <p>If you are in immediate danger, please call <strong>988</strong> (Suicide &amp; Crisis Lifeline) or go to your nearest emergency room.</p>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <div id="form-content">
+            <h3>Send a Message</h3>
+            <p class="form-subtitle">Share a little about what you're looking for and we'll be in touch shortly.</p>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fname">First Name</label>
+                <input type="text" id="fname" placeholder="Your first name" />
+              </div>
+              <div class="form-group">
+                <label for="lname">Last Name</label>
+                <input type="text" id="lname" placeholder="Your last name" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="you@example.com" />
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone (optional)</label>
+                <input type="tel" id="phone" placeholder="555-000-0000" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="reason">What brings you here?</label>
+              <select id="reason">
+                <option value="">Select one...</option>
+                <option>Anxiety or worry</option>
+                <option>OCD</option>
+                <option>Depression</option>
+                <option>Grief or loss</option>
+                <option>Getting my needs met</option>
+                <option>General counseling inquiry</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Anything you'd like to share</label>
+              <textarea id="message" placeholder="Feel free to share as much or as little as you're comfortable with..."></textarea>
+            </div>
+            <p class="form-privacy">🔒 Your message is confidential. We will never share your information.</p>
+            <button class="form-submit" onclick="submitForm()">Send Message</button>
+          </div>
+          <div class="form-success" id="form-success">
+            <div class="check">🌱</div>
+            <h4>Message Received</h4>
+            <p>Thank you for reaching out. Sean will be in touch within one business day.<br><br>If you need to speak sooner, please call <a href="tel:5053738596" style="color:var(--sky);">505-373-8596</a>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Well Rounded <span>LLC</span></div>
+    <p class="footer-verse">"In all things God works for the good of those who love him." &mdash; Romans 8:28</p>
+    <ul class="footer-links">
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#specialties">Specialties</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <p class="footer-copy">&copy; 2025 Well Rounded LLC &mdash; Albuquerque, NM &mdash; 505-373-8596</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    function submitForm() {
+      const fname = document.getElementById('fname').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const reason = document.getElementById('reason').value;
+      if (!fname || !email || !reason) {
+        alert('Please fill in your first name, email, and the reason for reaching out.');
+        return;
+      }
+      document.getElementById('form-content').style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
